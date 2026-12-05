@@ -8,3 +8,5 @@ third-party/libjxl
 # submodules/: `//...` would load and test those packages a second time under these paths.
 third-party/mtproto-engine/bench/mtprotokit-client/Vendor
 third-party/mtproto-engine/bench/telegramcore-client/Vendor
+# Local disk cache for Make.py --cacheDir (kept inside the checkout).
+.bazel-cache

@@ -941,7 +941,7 @@ def add_project_and_build_common_arguments(current_parser: argparse.ArgumentPars
         '--disable-ads',
         action='store_true',
         default=False,
-        help='Receive sponsored content without rendering chat, search, or video ads'
+        help='Receive sponsored content without rendering chat, search, video, or News feed ads'
     )
 
 

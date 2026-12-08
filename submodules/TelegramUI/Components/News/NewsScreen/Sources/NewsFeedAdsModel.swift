@@ -32,8 +32,13 @@ final class NewsFeedAdsModel {
             guard let self else {
                 return
             }
+            #if DISABLE_ADS
+            self.slots = NewsAdSlots(firstAfterPosts: nil, postsBetween: nil)
+            self.answer = []
+            #else
             self.slots = NewsAdSlots(firstAfterPosts: state.firstAfterPosts, postsBetween: state.postsBetween)
             self.answer = state.messages.map { NewsFeedAd(message: $0, isDebugFixture: false) }
+            #endif
             for ad in self.answer {
                 if let opaqueId = ad.attribute?.opaqueId {
                     self.known[opaqueId] = ad
@@ -88,7 +93,7 @@ final class NewsFeedAdsModel {
             return ad.attribute.map { !self.removedAdIds.contains($0.opaqueId) } ?? false
         }
         var slots = self.slots
-        #if DEBUG
+        #if DEBUG && !DISABLE_ADS
         if newsDebugAds, answer.isEmpty, !self.removedAdIds.contains(NewsFeedAd.debugFixtureOpaqueId), let ad = debugFixture() {
             answer = [ad]
             slots = newsDebugAdSlots

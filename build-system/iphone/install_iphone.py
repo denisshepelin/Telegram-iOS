@@ -65,6 +65,8 @@ def find_saved_iphone_app(state: dict, explicit: Path | None, bundle_id: str) ->
             return app
     candidates = []
     for app in (DERIVED_DATA / "Build/Products/Debug-iphoneos").glob("bazel-out/*/bin/Telegram/Telegram.app"):
+        if not (app / "Info.plist").is_file():
+            continue  # an empty leftover of a failed build
         if plistlib.loads((app / "Info.plist").read_bytes()).get("CFBundleIdentifier") == bundle_id:
             candidates.append(app)
     if len(candidates) > 1:
